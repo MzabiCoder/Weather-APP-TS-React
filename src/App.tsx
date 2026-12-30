@@ -5,17 +5,14 @@ import   { ThemeProvider } from "./context/themeProvider"
 import { Routes } from "react-router-dom"
 import WeatherDashboard from "./pages/weather-dashbaord"
 import CityPage from "./pages/city-page"
-
- 
+import {ReactQueryDevtools} from "@tanstack/react-query-devtools";
+ import {QueryClientProvider, QueryClient} from "@tanstack/react-query"
 
 function App() {
-//  const {data}=useQuery({
-//   queryKey: ["weather"],
-//   queryFn: () => getWeather({lat:50,lon: 50})
-//  })
  
   return (
-    <> 
+  
+    <QueryClientProvider client={new QueryClient()}>
 <BrowserRouter>
 <ThemeProvider defaultTheme="dark">
 <Layout>
@@ -26,8 +23,8 @@ function App() {
 </Layout>
 </ThemeProvider>
   </BrowserRouter>
-     </>
-  
+  <ReactQueryDevtools initialIsOpen={false} />
+   </QueryClientProvider>
   )
 }
 

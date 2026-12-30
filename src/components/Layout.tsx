@@ -1,8 +1,9 @@
+import Header from "./Header"
 
 
 const Layout=({children}: {children: React.ReactNode})=>{
     return <div className="bg-linear-to-br from-background to-muted">
-        header
+     <Header/>
         <main className="container min-h-screen mx-auto px-4 py-8">
             {children}
         </main>
